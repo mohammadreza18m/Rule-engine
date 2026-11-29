@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    container_name: eav-rule-engine-db
+    environment:
+      POSTGRES_USER: rule_engine
+      POSTGRES_PASSWORD: rule_engine
+      POSTGRES_DB: rule_engine
+    ports:
+      - "${RULE_ENGINE_PORT:-5433}:5432"
+    volumes:
+      - ./demo:/docker-entrypoint-initdb.d:ro
+      - ./src/sql:/rule-engine/sql:ro
+    healthcheck:
+      # TCP check: the temporary server used during init scripts listens on the socket only
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rule_engine -d rule_engine"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

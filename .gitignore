@@ -1,0 +1,21 @@
+# Internal / private material (original production SQL, drafts)
+_internal/
+
+# Publication drafts (article, LinkedIn posts)
+docs/article/
+content/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Office lock files
+~$*
